@@ -1,0 +1,14 @@
+{
+  "name": "famenu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "一句话说明这个系统是干什么的",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite server.js",
+    "dev": "node --watch --experimental-sqlite server.js",
+    "selftest": "node --experimental-sqlite selftest.js"
+  }
+}

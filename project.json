@@ -1,0 +1,47 @@
+{
+  "configVersion": 1,
+  "name": "famenu",
+  "displayName": "家庭菜单",
+  "version": "0.1.0",
+  "description": "一句话说明这个系统是干什么的",
+
+  "runtime": {
+    "kind": "node",
+    "engine": ">=22.5",
+    "entry": "server.js",
+    "flags": ["--experimental-sqlite"]
+  },
+
+  "service": {
+    "port": 8082,
+    "bind": "127.0.0.1",
+    "healthPath": "/api/health",
+    "memoryMax": "512M",
+    "cpuQuota": "80%"
+  },
+
+  "gateway": {
+    "host": "todoo.top",
+    "scheme": "https",
+    "entryPort": 443,
+    "fallback": "http://47.96.140.240:8080",
+    "prefix": "/famenu",
+    "stripPrefix": true,
+    "maxBodySize": "32m",
+    "websocket": true
+  },
+
+  "db": {
+    "kind": "sqlite",
+    "name": "famenu",
+    "file": "famenu.db"
+  },
+
+  "env": {
+    "PORT": "8082",
+    "HOST": "127.0.0.1",
+    "FAMENU_DATA": "/var/lib/famenu"
+  },
+
+  "secrets": ["ADMIN_PASSWORD_HASH"]
+}
